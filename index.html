@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PesenKost</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>PesenKost</h1>
+    <nav role="tablist">
+      <button role="tab" id="tab-katalog" aria-controls="katalog">Katalog Kamar</button>
+      <button role="tab" id="tab-pesan" aria-controls="pesan">Pemesanan</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="katalog" role="tabpanel" aria-labelledby="tab-katalog">
+      <div id="daftar-kamar" class="grid"></div>
+    </section>
+
+    <section id="pesan" role="tabpanel" aria-labelledby="tab-pesan" hidden>
+      <form id="form-pesan">
+        <label>Kamar
+          <select name="kamar" required></select>
+        </label>
+        <label>Nama lengkap
+          <input name="nama" required autocomplete="name">
+        </label>
+        <label>No. HP / WhatsApp
+          <input name="hp" type="tel" required pattern="[0-9+ \-]{9,16}" autocomplete="tel" placeholder="08xxxxxxxxxx">
+        </label>
+        <label>Tanggal mulai
+          <input name="mulai" type="date" required>
+        </label>
+        <label>Lama sewa (bulan)
+          <input name="durasi" type="number" min="1" max="24" value="1" required>
+        </label>
+        <label>Catatan (opsional)
+          <textarea name="catatan" rows="3"></textarea>
+        </label>
+        <p class="total">Total: <strong id="total">-</strong></p>
+        <button type="submit">Pesan via WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
